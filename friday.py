@@ -21,35 +21,41 @@ def handle(tasks, line):
     command = parts[0]
     rest = parts[1] if len(parts) > 1 else ""  # the rest of the line, or empty text when there is none
 
-    # TODO 1, add (deck 5, lists): when command is add, put rest on the end of the list
-    #   with tasks.append(rest), then return a reply that names the task, like: Added: buy milk
-    #
-    # TODO 2, list (deck 5, elif and for loops): use elif for the next command. Return every task
-    #   on its own line, numbered from 1, like: 1. buy milk
-    #   Keep a counter that starts at 0 and goes up by 1 each time round, like the running
-    #   total in deck 5. str(n) turns the number into text so you can glue it on with +,
-    #   and "\n" starts a new line. When the list is empty, say so instead.
-    #
-    # TODO 3, done (deck 5, elif; deck 4, changing a type): rest holds a number as text, like "2".
-    #   int(rest) turns it into the whole number 2. People count tasks from 1, but Python counts list
-    #   places from 0, so task number n sits at place n - 1, and tasks.pop(n - 1) takes it off the list.
-    #   Example: with tasks = ["milk", "eggs"], done 2 runs tasks.pop(1), which removes "eggs".
-    #   A number that is not on the list (0, or bigger than len(tasks)) gets a polite answer, never a crash.
-    #
-    # TODO 4, anything else (deck 5, else): FRIDAY is literal. Return a reply that repeats
-    #   the command you typed, and names the commands it does know.
-    return "TODO: FRIDAY can't do this yet."
+    if command == "add":
+        if rest == "":
+            return "Add what? Example: add buy milk"
+        tasks.append(rest)
+        return "Added: " + rest
+    elif command == "list":
+        if len(tasks) == 0:
+            return "Your list is empty."
+        lines = []
+        number = 0
+        for task in tasks:
+            number = number + 1
+            lines.append(str(number) + ". " + task)
+        return "\n".join(lines)
+    elif command == "done":
+        if not rest.isdecimal():
+            return "Give a task number. Example: done 1"
+        n = int(rest)
+        if n < 1 or n > len(tasks):
+            return "There is no task " + rest + "."
+        task = tasks.pop(n - 1)
+        return "Done: " + task
+    else:
+        return "I don't know '" + line + "'. I know: add, list, done, quit."
 
 
 def main():
-    # TODO 5 (deck 4, variables, and deck 5, input): ask for the user's name with input(),
-    #   and keep the answer in the box called name.
-    name = "friend"
-    # TODO 6 (deck 4, gluing strings): greet them by name, like: Hello, Sam. I'm FRIDAY.
+    name = input("What is your name? ").strip()
+    print("Hello, " + name + ". I'm FRIDAY.")
     tasks = []
-    while True:  # deck 5: a while loop repeats its indented lines until a break
-        line = input("> ").strip()  # strip() drops spaces at the start and the end
-        # TODO 7 (deck 5, break): when line is quit, say goodbye and break out of the loop.
+    while True:
+        line = input("> ").strip()
+        if line == "quit":
+            print("Goodbye, " + name + ".")
+            break
         print(handle(tasks, line))
 
 
