@@ -1,8 +1,6 @@
 # FRIDAY
 
-My own assistant. It lives in my terminal, greets me by name and keeps my to-do list while it runs.
-
-(Rewrite these lines in your own words: what FRIDAY does, and who it is for. A stranger should be able to follow this page with nothing else.)
+FRIDAY is a lightweight personal assistant that runs right in your terminal. It greets you by name and lets you add, view, and check off tasks during a session without needing an account, browser, or extra setup. It is built for students, developers, and anyone who works in the terminal and wants a simple, ownable assistant they can run locally and grow over time.
 
 ## Start FRIDAY
 
