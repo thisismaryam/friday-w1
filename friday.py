@@ -7,6 +7,7 @@ Fill in the TODOs, one at a time, and run the tests after each one: a red test n
 the TODO it is waiting for. Each TODO says which Week 1 lesson teaches it.
 Until TODO 7 is done, typing quit does not stop FRIDAY: press Ctrl+C instead.
 """
+from chat import ask
 
 
 def handle(tasks, line):
@@ -43,8 +44,10 @@ def handle(tasks, line):
             return "There is no task " + rest + "."
         task = tasks.pop(n - 1)
         return "Done: " + task
+    elif command == "chat":
+        return ask(rest)
     else:
-        return "I don't know '" + line + "'. I know: add, list, done, quit."
+        return "I don't know '" + line + "'. I know: add, list, done, chat, quit."
 
 
 def main():
